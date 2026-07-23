@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Peaks &amp; Seas · Danan + Stephanie Do the U.P.</title>
+<meta name="description" content="Field guide for our Upper Peninsula trip — AuTrain, Pictured Rocks & Marquette. July 23–26, 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --superior:#14454F;      /* deep Lake Superior */
+  --superior-deep:#0C2F38;
+  --pine:#22392B;          /* Hiawatha forest */
+  --pine-deep:#182A20;
+  --birch:#F5F0E4;         /* birch bark / paper */
+  --sand:#E9DCC2;          /* AuTrain singing sand */
+  --iron:#B4552D;          /* iron oxide streaks on the cliffs */
+  --ochre:#D08B3C;         /* limonite */
+  --copper:#4E8A74;        /* copper mineral seep */
+  --manganese:#4A3B32;     /* manganese brown-black */
+  --ink:#1F261F;
+  --mist:#CFE0DC;
+  --card:#FFFDF6;
+  --display:"Bricolage Grotesque",system-ui,sans-serif;
+  --body:"Atkinson Hyperlegible",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+body{font-family:var(--body);color:var(--ink);background:var(--birch);line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:var(--superior)}
+:focus-visible{outline:3px solid var(--ochre);outline-offset:2px;border-radius:4px}
+
+/* ---------- strata rule: the mineral-streak signature ---------- */
+.strata{height:10px;display:grid;grid-template-rows:3px 2px 3px 2px;width:100%}
+.strata span:nth-child(1){background:var(--iron)}
+.strata span:nth-child(2){background:var(--ochre)}
+.strata span:nth-child(3){background:var(--copper)}
+.strata span:nth-child(4){background:var(--manganese)}
+
+/* ---------- nav ---------- */
+nav{position:sticky;top:0;z-index:50;background:rgba(24,42,32,.94);backdrop-filter:blur(8px);border-bottom:1px solid rgba(245,240,228,.15)}
+.nav-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:6px;padding:10px 16px;overflow-x:auto;scrollbar-width:none}
+.nav-inner::-webkit-scrollbar{display:none}
+.nav-brand{font-family:var(--display);font-weight:800;color:var(--sand);font-size:15px;letter-spacing:.04em;white-space:nowrap;margin-right:auto;text-decoration:none}
+.nav-brand em{color:var(--ochre);font-style:normal}
+nav a.nl{color:var(--mist);text-decoration:none;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:7px 11px;border-radius:99px;white-space:nowrap;transition:background .2s,color .2s}
+nav a.nl:hover{background:rgba(208,139,60,.2);color:var(--sand)}
+
+/* ---------- hero ---------- */
+header{position:relative;background:linear-gradient(180deg,#BFD9DC 0%,#DCE9E4 45%,var(--superior) 100%);overflow:hidden}
+.hero-inner{position:relative;z-index:2;max-width:1100px;margin:0 auto;padding:72px 20px 0;text-align:center}
+.hero-eyebrow{font-family:var(--mono);font-size:13px;letter-spacing:.28em;text-transform:uppercase;color:var(--pine-deep);display:inline-flex;align-items:center;gap:10px}
+.hero-eyebrow::before,.hero-eyebrow::after{content:"";width:34px;height:2px;background:var(--iron)}
+h1.hero-title{font-family:var(--display);font-weight:800;font-stretch:87%;line-height:.92;font-size:clamp(56px,12vw,148px);color:var(--pine-deep);margin:14px 0 6px;text-transform:uppercase;letter-spacing:-.01em}
+h1 .lake{display:block;color:var(--superior);font-size:.42em;font-stretch:100%;font-weight:600;letter-spacing:.14em}
+.hero-sub{font-size:clamp(16px,2.4vw,20px);color:var(--pine-deep);max-width:620px;margin:10px auto 22px}
+.hero-badges{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:8px}
+.badge{font-family:var(--mono);font-size:12.5px;background:rgba(255,253,246,.75);border:1.5px solid var(--pine);border-radius:99px;padding:7px 14px;color:var(--pine-deep)}
+.badge strong{color:var(--iron)}
+.hero-art{display:block;width:100%;margin-top:-8px;position:relative;z-index:1}
+.hero-art svg{display:block;width:100%;height:auto}
+.gull{animation:drift 14s ease-in-out infinite alternate}
+.gull2{animation:drift 18s 2s ease-in-out infinite alternate-reverse}
+@keyframes drift{from{transform:translateX(0) translateY(0)}to{transform:translateX(60px) translateY(-14px)}}
+
+/* ---------- layout ---------- */
+section{padding:64px 20px}
+.wrap{max-width:1100px;margin:0 auto}
+.sec-head{margin-bottom:30px}
+.eyebrow{font-family:var(--mono);font-size:12.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--iron);display:flex;align-items:center;gap:12px}
+.eyebrow::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,var(--iron),transparent)}
+h2{font-family:var(--display);font-weight:750;font-size:clamp(30px,5vw,46px);line-height:1.05;margin-top:8px;text-transform:uppercase;letter-spacing:.01em}
+.sec-lede{max-width:640px;margin-top:10px;font-size:17px}
+.dark{background:var(--pine-deep);color:var(--birch)}
+.dark h2{color:var(--sand)}
+.dark .sec-lede{color:var(--mist)}
+.dark a{color:var(--mist)}
+.water{background:var(--superior-deep);color:var(--birch)}
+.water h2{color:var(--mist)}
+.water .sec-lede{color:var(--mist)}
+
+/* ---------- pills / chips ---------- */
+.chip{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:12px;padding:4px 10px;border-radius:99px;border:1.5px solid currentColor;white-space:nowrap}
+.chip.dist{color:var(--copper)}
+.chip.time{color:var(--iron)}
+.chip.tag{color:var(--superior)}
+
+/* ---------- itinerary ---------- */
+.day-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:26px}
+.day-tab{font-family:var(--display);font-weight:700;background:rgba(245,240,228,.08);color:var(--mist);border:1.5px solid rgba(245,240,228,.25);border-radius:12px;padding:12px 8px;cursor:pointer;font-size:15px;text-transform:uppercase;letter-spacing:.03em;transition:all .2s;text-align:center;line-height:1.2}
+.day-tab small{display:block;font-family:var(--mono);font-weight:400;font-size:11px;text-transform:none;letter-spacing:.02em;opacity:.8;margin-top:3px}
+.day-tab[aria-selected="true"]{background:var(--ochre);border-color:var(--ochre);color:var(--pine-deep)}
+.day-panel{display:none}
+.day-panel.active{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.day-title{font-family:var(--display);font-weight:750;font-size:clamp(22px,3.4vw,30px);color:var(--sand);margin-bottom:4px}
+.day-note{color:var(--mist);margin-bottom:20px;max-width:680px}
+.stops{list-style:none;position:relative;padding-left:34px}
+.stops::before{content:"";position:absolute;left:10px;top:6px;bottom:6px;width:2px;background:repeating-linear-gradient(180deg,var(--ochre) 0 8px,transparent 8px 16px)}
+.stop{position:relative;padding:0 0 22px}
+.stop::before{content:"";position:absolute;left:-30px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--pine-deep);border:3px solid var(--ochre)}
+.stop.hl::before{background:var(--iron);border-color:var(--sand)}
+.stop-t{font-family:var(--mono);font-size:12px;color:var(--ochre);letter-spacing:.1em;text-transform:uppercase}
+.stop h4{font-family:var(--display);font-weight:700;font-size:18px;color:var(--birch);margin:2px 0 4px}
+.stop p{color:var(--mist);font-size:15.5px;max-width:640px}
+.stop a{color:var(--sand)}
+.maplink{font-family:var(--mono);font-size:12px;text-decoration:none;border-bottom:1.5px dotted var(--ochre);color:var(--sand)}
+.maplink::before{content:"⌖ ";color:var(--ochre)}
+
+/* ---------- base camps ---------- */
+.camps{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media(max-width:760px){.camps{grid-template-columns:1fr}.day-tabs{grid-template-columns:repeat(2,1fr)}}
+.camp{background:var(--card);border:1.5px solid var(--pine);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.camp-head{padding:18px 20px 14px;border-bottom:4px solid var(--ochre)}
+.camp-nights{font-family:var(--mono);font-size:12px;color:var(--iron);letter-spacing:.14em;text-transform:uppercase}
+.camp h3{font-family:var(--display);font-weight:750;font-size:24px;margin:4px 0 2px}
+.camp-sub{font-size:14.5px;color:#5a6156}
+.camp-body{padding:16px 20px 20px;display:flex;flex-direction:column;gap:12px;flex:1}
+.camp-body ul{list-style:none;display:grid;gap:8px}
+.camp-body li{padding-left:22px;position:relative;font-size:15px}
+.camp-body li::before{content:"▲";position:absolute;left:0;color:var(--copper);font-size:11px;top:3px}
+.camp-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto}
+.btn{font-family:var(--mono);font-size:13px;text-decoration:none;padding:10px 16px;border-radius:10px;border:1.5px solid var(--pine);color:var(--pine-deep);background:transparent;cursor:pointer;transition:all .2s}
+.btn:hover{background:var(--pine);color:var(--birch)}
+.btn.solid{background:var(--iron);border-color:var(--iron);color:#fff}
+.btn.solid:hover{background:#93401f}
+details.keyinfo{background:var(--sand);border-radius:12px;border:1.5px dashed var(--iron)}
+details.keyinfo summary{cursor:pointer;padding:12px 16px;font-family:var(--mono);font-size:13px;letter-spacing:.06em;color:var(--iron);font-weight:600}
+details.keyinfo .ki-body{padding:0 16px 14px;font-size:14.5px}
+details.keyinfo code{font-family:var(--mono);background:var(--card);padding:2px 8px;border-radius:6px;font-size:15px;font-weight:600;color:var(--iron)}
+
+/* ---------- explore grid ---------- */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 26px}
+.filter{font-family:var(--mono);font-size:12.5px;letter-spacing:.05em;padding:8px 16px;border-radius:99px;border:1.5px solid var(--pine);background:transparent;color:var(--pine-deep);cursor:pointer;transition:all .18s;text-transform:uppercase}
+.filter[aria-pressed="true"]{background:var(--pine);color:var(--sand)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px}
+.place{background:var(--card);border:1.5px solid #d8d2bf;border-radius:16px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:8px;transition:transform .2s,box-shadow .2s,border-color .2s}
+.place:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(24,42,32,.14);border-color:var(--copper)}
+.place-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.place h3{font-family:var(--display);font-weight:700;font-size:19px;line-height:1.15}
+.place .cat{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:var(--copper);border-radius:6px;padding:3px 8px;white-space:nowrap}
+.place .cat.falls{background:var(--superior)}
+.place .cat.beach{background:var(--ochre);color:var(--pine-deep)}
+.place .cat.hike{background:var(--pine)}
+.place .cat.water{background:var(--copper)}
+.place .cat.town{background:var(--manganese)}
+.place p{font-size:14.5px;color:#454b41;flex:1}
+.place-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.erin{font-size:13.5px;font-style:italic;color:var(--iron);border-left:3px solid var(--ochre);padding-left:10px}
+.hidden{display:none!important}
+
+/* ---------- eat & drink ---------- */
+.eat-cols{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+@media(max-width:760px){.eat-cols{grid-template-columns:1fr}}
+.eat-col h3{font-family:var(--display);font-weight:750;font-size:21px;color:var(--sand);border-bottom:3px solid var(--ochre);padding-bottom:8px;margin-bottom:14px;text-transform:uppercase;letter-spacing:.02em}
+.eat{padding:11px 0;border-bottom:1px solid rgba(245,240,228,.14);display:flex;justify-content:space-between;gap:14px;align-items:baseline}
+.eat b{font-size:16px;color:var(--birch)}
+.eat span{font-size:14px;color:var(--mist)}
+.eat .m{font-family:var(--mono);font-size:11.5px;white-space:nowrap;color:var(--ochre);text-decoration:none;border-bottom:1px dotted var(--ochre)}
+
+/* ---------- good to know ---------- */
+.know{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.know-card{background:var(--card);border-radius:14px;border-top:5px solid var(--copper);padding:18px}
+.know-card:nth-child(2n){border-top-color:var(--iron)}
+.know-card:nth-child(3n){border-top-color:var(--ochre)}
+.know-card h3{font-family:var(--display);font-weight:700;font-size:17px;margin-bottom:6px}
+.know-card p,.know-card li{font-size:14.5px;color:#3c4238}
+.know-card ul{padding-left:18px}
+.know-card .tel{font-family:var(--mono);font-size:14px}
+
+/* ---------- adventure log ---------- */
+.log-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin-top:8px}
+.log-item{display:flex;gap:12px;align-items:flex-start;background:rgba(245,240,228,.06);border:1.5px solid rgba(245,240,228,.18);border-radius:12px;padding:13px 15px;cursor:pointer;transition:all .2s;color:var(--mist);font-size:15px}
+.log-item:hover{border-color:var(--ochre)}
+.log-item input{appearance:none;width:22px;height:22px;min-width:22px;border:2px solid var(--ochre);border-radius:6px;background:transparent;cursor:pointer;position:relative;margin-top:1px}
+.log-item input:checked{background:var(--ochre)}
+.log-item input:checked::after{content:"✕";position:absolute;inset:0;display:grid;place-items:center;color:var(--pine-deep);font-weight:800;font-size:14px}
+.log-item.done{color:var(--sand);border-color:var(--copper)}
+.log-item.done .li-txt{text-decoration:line-through;text-decoration-color:var(--copper);text-decoration-thickness:2px}
+.log-count{font-family:var(--mono);color:var(--ochre);font-size:14px;margin-top:16px}
+
+/* ---------- crew & past expeditions ---------- */
+.crew-cards{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:40px}
+@media(max-width:700px){.crew-cards{grid-template-columns:1fr}}
+.crew-card{background:rgba(245,240,228,.06);border:1.5px solid rgba(245,240,228,.2);border-radius:16px;padding:20px 22px}
+.crew-card .role{font-family:var(--mono);font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ochre)}
+.crew-card h3{font-family:var(--display);font-weight:750;font-size:24px;color:var(--sand);margin:4px 0 8px}
+.crew-card p{color:var(--mist);font-size:15px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.shot{position:relative;border-radius:14px;overflow:hidden;background:rgba(245,240,228,.06);border:1.5px solid rgba(245,240,228,.18)}
+.shot img{width:100%;height:230px;object-fit:cover;display:block;transition:transform .35s}
+.shot:hover img{transform:scale(1.04)}
+.shot figcaption{position:absolute;inset:auto 0 0 0;padding:26px 14px 12px;background:linear-gradient(180deg,transparent,rgba(12,47,56,.92));color:var(--birch);font-size:13.5px;line-height:1.35}
+.shot figcaption b{font-family:var(--display);font-size:14.5px;display:block}
+.shot .where{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ochre)}
+.gallery-note{font-family:var(--mono);font-size:12px;color:var(--mist);opacity:.75;margin-top:14px}
+
+/* ---------- polaroids: the field-journal layer ---------- */
+.polaroid{background:#FFFDF6;padding:10px 10px 14px;border-radius:4px;box-shadow:0 8px 22px rgba(24,42,32,.28),0 2px 6px rgba(24,42,32,.18);position:relative;display:inline-block}
+.polaroid img{width:100%;height:100%;object-fit:cover;border-radius:2px;display:block}
+.polaroid .cap{font-family:var(--mono);font-size:11.5px;color:#5a6156;text-align:center;padding-top:8px;letter-spacing:.03em}
+.polaroid::before{content:"";position:absolute;top:-12px;left:50%;transform:translateX(-50%) rotate(-3deg);width:84px;height:24px;background:rgba(208,139,60,.55);border-left:1px dashed rgba(255,255,255,.5);border-right:1px dashed rgba(255,255,255,.5)}
+.hero-crewshot{position:relative;z-index:3;display:flex;justify-content:center;margin:26px auto -46px}
+.hero-crewshot .polaroid{width:min(300px,72vw);transform:rotate(-3.5deg);transition:transform .35s}
+.hero-crewshot .polaroid:hover{transform:rotate(0) scale(1.03)}
+.hero-crewshot img{aspect-ratio:4/3}
+.day-photo{float:right;width:190px;margin:0 0 14px 20px;transform:rotate(2.5deg)}
+.day-photo img{aspect-ratio:3/4}
+.day-photo.tilt-l{transform:rotate(-2.5deg)}
+@media(max-width:640px){.day-photo{float:none;display:block;width:200px;margin:0 auto 20px}}
+
+/* ---------- trail stats ticker ---------- */
+.ticker{background:var(--iron);color:var(--birch);overflow:hidden;border-top:2px solid var(--pine-deep);border-bottom:2px solid var(--pine-deep)}
+.ticker-track{display:flex;width:max-content;animation:tick 36s linear infinite;padding:9px 0}
+.ticker span{font-family:var(--mono);font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;padding:0 26px;white-space:nowrap}
+.ticker span::after{content:"✦";margin-left:52px;color:var(--sand)}
+@keyframes tick{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.ticker-track{animation:none;flex-wrap:wrap;width:auto}}
+
+/* ---------- crew portrait cards ---------- */
+.crew-card{display:grid;grid-template-columns:132px 1fr;gap:18px;align-items:start}
+@media(max-width:480px){.crew-card{grid-template-columns:1fr}.crew-card .polaroid{width:170px}}
+.crew-card .polaroid{transform:rotate(-2deg);padding:7px 7px 9px}
+.crew-card:last-child .polaroid{transform:rotate(2deg)}
+.crew-card .polaroid img{aspect-ratio:3/4}
+.crew-stats{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.crew-stats .chip{color:var(--ochre);font-size:11px}
+
+/* ---------- topo texture on dark sections ---------- */
+.dark,.water{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='700' height='700' viewBox='0 0 700 700'><g fill='none' stroke='%23F5F0E4' stroke-opacity='0.045' stroke-width='1.4'><path d='M-20 90 Q160 40 340 95 T720 85'/><path d='M-20 150 Q170 100 350 155 T720 145'/><path d='M-20 215 Q150 170 360 215 T720 210'/><path d='M-20 420 Q200 370 380 425 T720 415'/><path d='M-20 485 Q180 440 370 490 T720 480'/><path d='M-20 555 Q190 505 355 555 T720 550'/><circle cx='530' cy='300' r='34'/><circle cx='530' cy='300' r='58'/><circle cx='530' cy='300' r='86'/><circle cx='150' cy='620' r='26'/><circle cx='150' cy='620' r='48'/></g></svg>")}
+
+/* ---------- scroll reveal ---------- */
+.rv{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}
+.rv.in{opacity:1;transform:none}
+
+/* ---------- footer ---------- */
+footer{background:var(--pine-deep);color:var(--mist);text-align:center;padding:44px 20px 36px}
+footer .f-title{font-family:var(--display);font-weight:800;font-size:22px;color:var(--sand);text-transform:uppercase;letter-spacing:.06em}
+footer p{font-size:14px;margin-top:8px}
+footer .mono{font-family:var(--mono);font-size:12px;opacity:.75;margin-top:14px}
+</style>
+</head>
+<body>
+
+<nav aria-label="Site">
+  <div class="nav-inner">
+    <a class="nav-brand" href="#top">PEAKS <em>&amp;</em> SEAS</a>
+    <a class="nl" href="#plan">The Plan</a>
+    <a class="nl" href="#camps">Base Camps</a>
+    <a class="nl" href="#crew">Crew</a>
+    <a class="nl" href="#explore">Explore</a>
+    <a class="nl" href="#eat">Eat</a>
+    <a class="nl" href="#know">Know</a>
+    <a class="nl" href="#log">Log</a>
+  </div>
+</nav>
+
+<header id="top">
+  <div class="hero-inner">
+    <span class="hero-eyebrow">Field Guide · Est. 2026</span>
+    <h1 class="hero-title">Superior<span class="lake">Danan + Stephanie do the U.P.</span></h1>
+    <p class="hero-sub">Four days of sandstone cliffs, singing sand, cold blue water, and pasties — from a yurt in the Hiawatha woods to the harbor town of Marquette.</p>
+    <div class="hero-badges">
+      <span class="badge"><strong>Jul 23–26</strong> 2026</span>
+      <span class="badge" id="countdown">Loading…</span>
+      <span class="badge"><strong>~380 mi</strong> via Wisconsin</span>
+      <span class="badge">⏰ U.P. = <strong>Eastern time</strong></span>
+    </div>
+    <div class="hero-crewshot">
+      <figure class="polaroid">
+        <img src="images/PXL_20250719_175807256_RAW01_COVER.jpg" alt="Danan and Stephanie on a mountain trail" onerror="this.closest('.hero-crewshot').style.display='none'">
+        <figcaption class="cap">the crew · est. long before this trip</figcaption>
+      </figure>
+    </div>
+  </div>
+  <div class="hero-art" aria-hidden="true">
+    <svg viewBox="0 0 1440 420" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax slice">
+      <!-- sun -->
+      <circle cx="1120" cy="88" r="46" fill="#F2C879" opacity=".9"/>
+      <!-- far ridge -->
+      <path d="M0 210 L180 150 L340 200 L520 130 L700 195 L900 140 L1100 190 L1290 150 L1440 185 L1440 420 L0 420 Z" fill="#8FB4AC" opacity=".55"/>
+      <!-- pictured rocks cliff with mineral strata -->
+      <g>
+        <path d="M0 250 L0 175 L120 165 L150 178 L260 170 L300 185 L430 172 L470 190 L600 180 L640 196 L780 184 L830 202 L980 190 L1030 208 L1180 196 L1240 214 L1380 202 L1440 216 L1440 420 L0 420 Z" fill="#C08A55"/>
+        <path d="M0 208 L1440 240 L1440 247 L0 215 Z" fill="#A44A2A" opacity=".85"/>
+        <path d="M0 226 L1440 258 L1440 262 L0 230 Z" fill="#D08B3C" opacity=".8"/>
+        <path d="M0 240 L1440 272 L1440 278 L0 246 Z" fill="#4E8A74" opacity=".75"/>
+        <path d="M0 256 L1440 288 L1440 292 L0 260 Z" fill="#4A3B32" opacity=".7"/>
+      </g>
+      <!-- treeline on the cliff -->
+      <g fill="#22392B">
+        <path d="M40 176 l14 -34 l14 34 z M54 150 l0 30"/>
+        <path d="M96 172 l12 -28 l12 28 z"/>
+        <path d="M210 176 l13 -32 l13 32 z"/>
+        <path d="M330 188 l14 -34 l14 34 z"/>
+        <path d="M415 178 l11 -26 l11 26 z"/>
+        <path d="M560 186 l13 -30 l13 30 z"/>
+        <path d="M690 190 l14 -34 l14 34 z"/>
+        <path d="M760 190 l11 -26 l11 26 z"/>
+        <path d="M905 196 l13 -30 l13 30 z"/>
+        <path d="M1010 202 l14 -32 l14 32 z"/>
+        <path d="M1150 204 l12 -28 l12 28 z"/>
+        <path d="M1300 210 l14 -32 l14 32 z"/>
+        <path d="M1395 212 l11 -26 l11 26 z"/>
+      </g>
+      <!-- gulls -->
+      <g class="gull" stroke="#22392B" stroke-width="3" fill="none" stroke-linecap="round">
+        <path d="M470 84 q10 -10 20 0 q10 -10 20 0"/>
+      </g>
+      <g class="gull2" stroke="#22392B" stroke-width="2.5" fill="none" stroke-linecap="round">
+        <path d="M620 60 q8 -8 16 0 q8 -8 16 0"/>
+      </g>
+      <!-- lake -->
+      <path d="M0 330 C240 312 420 342 720 328 C1020 314 1220 344 1440 326 L1440 420 L0 420 Z" fill="#14454F"/>
+      <path d="M0 348 C260 334 480 360 760 348 C1040 336 1240 362 1440 348 L1440 420 L0 420 Z" fill="#0C2F38"/>
+      <!-- canoe -->
+      <g transform="translate(250 322)">
+        <path d="M0 8 Q40 22 80 8 Q60 14 40 14 Q20 14 0 8 Z" fill="#B4552D"/>
+        <circle cx="34" cy="2" r="4.5" fill="#F5F0E4"/>
+        <line x1="34" y1="4" x2="48" y2="16" stroke="#F5F0E4" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="52" cy="2" r="4.5" fill="#F5F0E4"/>
+      </g>
+    </svg>
+  </div>
+</header>
+<div class="strata" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+<div class="ticker" aria-hidden="true"><div class="ticker-track">
+  <span>380 miles north</span><span>2 great lakes</span><span>17 waterfalls in range</span><span>1 yurt</span><span>1 sunset cruise · booked</span><span>26 ice cream flavors</span><span>10-mile loop on the table</span><span>0 excuses</span>
+  <span>380 miles north</span><span>2 great lakes</span><span>17 waterfalls in range</span><span>1 yurt</span><span>1 sunset cruise · booked</span><span>26 ice cream flavors</span><span>10-mile loop on the table</span><span>0 excuses</span>
+</div></div>
+
+<!-- ================= THE PLAN ================= -->
+<section id="plan" class="dark">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Trailhead 01</span>
+      <h2>The Plan</h2>
+      <p class="sec-lede">Loose by design — the only hard anchor is Friday's cruise. Tap a day. Everything links to Google Maps.</p>
+    </div>
+
+    <div class="day-tabs" role="tablist" aria-label="Days">
+      <button class="day-tab" role="tab" aria-selected="true" data-day="d1">Thu 23<small>North thru WI</small></button>
+      <button class="day-tab" role="tab" aria-selected="false" data-day="d2">Fri 24<small>Pictured Rocks</small></button>
+      <button class="day-tab" role="tab" aria-selected="false" data-day="d3">Sat 25<small>Hike → MQT</small></button>
+      <button class="day-tab" role="tab" aria-selected="false" data-day="d4">Sun 26<small>Marquette AM</small></button>
+    </div>
+
+    <div class="day-panel active" id="d1" role="tabpanel">
+      <p class="day-title">Thursday · North through Wisconsin</p>
+      <p class="day-note">~380 miles, 6.5–7 hours: I-94 through Milwaukee, up past Green Bay, then into the Northwoods. Clocks jump <b>ahead one hour</b> when you cross into Michigan — plan around Eastern time for check-in.</p>
+      <figure class="polaroid day-photo"><img src="images/PXL_20250727_145119124_RAW01_COVER.jpg" alt="Paddleboarding Lake Michigan off Chicago" loading="lazy" onerror="this.closest('figure').style.display='none'"><figcaption class="cap">great lake training, chicago</figcaption></figure>
+      <ul class="stops">
+        <li class="stop"><span class="stop-t">Morning</span><h4>Roll out of Chicago</h4><p>Coffee for the road; fuel up before the Northwoods where stations get sparse. Good leg-stretch: the Menominee waterfront right where Wisconsin becomes Michigan.</p><a class="maplink" href="https://www.google.com/maps/dir/?api=1&origin=Chicago,+IL&destination=N7070+AuTrain+Forest+Lake+Rd,+AuTrain,+MI+49806" target="_blank" rel="noopener">Route to the yurt</a></li>
+        <li class="stop"><span class="stop-t">4:00 PM ET · Check-in opens</span><h4>Land at the yurt — Northwoods Resort, AuTrain</h4><p>Park on the cement pad between <b>#6 Coyote</b> and <b>#8 Elk</b>; the yurt is tucked in the woods behind <b>#9 Fox</b>. Pop into the office (open till 5) for a waterfall map.</p><a class="maplink" href="https://maps.app.goo.gl/wewNgjyM3KZF5k1Y7" target="_blank" rel="noopener">Erin's pin</a></li>
+        <li class="stop"><span class="stop-t">Dinner</span><h4>Northwoods Outpost</h4><p>At the yellow blinking light in AuTrain — to-go pizza, "the BEST pasties," 26 flavors of ice cream, beer &amp; wine. First pasty of the trip is mandatory.</p><a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Northwoods+Outpost+AuTrain+MI" target="_blank" rel="noopener">Map</a></li>
+        <li class="stop hl"><span class="stop-t">Sunset ~9:30 PM</span><h4>AuTrain Beach — singing sands</h4><p>Erin's personal favorite, 2 miles north of the resort. The AuTrain River flows into Superior here; drag your feet to hear the sand sing. Her call: <i>"Head here for sunset."</i></p><a class="maplink" href="https://www.google.com/maps/search/?api=1&query=AuTrain+Beach+Michigan" target="_blank" rel="noopener">Map</a></li>
+      </ul>
+    </div>
+
+    <div class="day-panel" id="d2" role="tabpanel">
+      <p class="day-title">Friday · Pictured Rocks + the Sunset Cruise → Marquette</p>
+      <p class="day-note">The anchor day. Yurt checkout is 10 AM (leave it unlocked, key on the table, garbage to the dumpsters) — then the whole day belongs to the cliffs, capped by the cruise. Marquette's smart lock means a late arrival is no problem.</p>
+      <figure class="polaroid day-photo tilt-l"><img src="images/PXL_20251004_153721941.jpg" alt="Autumn sandstone canyon at Starved Rock" loading="lazy" onerror="this.closest('figure').style.display='none'"><figcaption class="cap">sandstone practice, starved rock</figcaption></figure>
+      <ul class="stops">
+        <li class="stop"><span class="stop-t">Breakfast</span><h4>Earl E Byrds, Munising</h4><p>New breakfast diner, open 6am–2pm daily. Or grab coffee at Falling Rock Café / Gallery Coffee Co.</p><a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Earl+E+Byrds+Munising+MI" target="_blank" rel="noopener">Map</a></li>
+        <li class="stop"><span class="stop-t">Late morning</span><h4>Miners Castle → Miners Falls → Miners Beach</h4><p>The classic trifecta. Overlook first (short paved path, huge cliff views), then the 1.2-mile round-trip walk to the park's most powerful waterfall, then feet in the water at the beach where Kid Rock filmed "Born Free."</p><a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Miners+Castle+Overlook+Munising+MI" target="_blank" rel="noopener">Map</a></li>
+        <li class="stop"><span class="stop-t">Lunch</span><h4>Driftwood Deli</h4><p>Quick and easy — sandwiches, grinders, wraps, or raid the to-go fridge for cruise-night snacks.</p><a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Driftwood+Deli+Munising+MI" target="_blank" rel="noopener">Map</a></li>
+        <li class="stop"><span class="stop-t">Afternoon</span><h4>Wagner Falls + beach time (or go huge: Chapel Loop)</h4><p>Wagner is a 5-minute walk off M-94 — maximum waterfall per step — then feet-up at Miners or Sandpoint Beach. Feeling strong instead? Today is your only shot at the 10-mile Chapel Loop; start it by ~11 AM to make the boat comfortably. (Munising Falls' paved trail had a washout — check status first.)</p><a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Wagner+Falls+Munising+MI" target="_blank" rel="noopener">Map</a></li>
+        <li class="stop"><span class="stop-t">Early dinner</span><h4>Eh Burger — right across from the boats</h4><p>Great burgers and fried whitefish, conveniently across from the cruise dock. Tracey's at the Roam Inn if you're feeling fancy instead.</p><a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Eh+Burger+Munising+MI" target="_blank" rel="noopener">Map</a></li>
+        <li class="stop hl"><span class="stop-t">Arrive 7:30 PM · Departs 7:45 PM</span><h4>Sunset Spray Falls Cruise ✦ booked &amp; paid</h4><p>2 adults · $112 · Order <b>PRCR01260716033</b> — Stef has the QR code. Board at 100 City Park Drive (enter through the gift shop; whole party queues together). No alcohol aboard, and <b>bring real layers</b> — Superior at dusk is genuinely cold. Sunset hits the cliffs around 9:20.</p><a class="maplink" href="https://www.google.com/maps/search/?api=1&query=100+City+Park+Drive+Munising+MI" target="_blank" rel="noopener">Boarding dock</a> &nbsp; <a class="maplink" href="https://picturedrocks.com/fares-schedule/#sunset-spray-falls-cruise" target="_blank" rel="noopener">Cruise info</a></li>
+        <li class="stop"><span class="stop-t">~10:15 PM · Night drive</span><h4>West on M-28 to Marquette</h4><p>~50 minutes hugging the Superior shore in the dark. Smart-lock into 1746 Longyear Ave whenever you land — no host wait, laundry for the day's wet gear.</p><a class="maplink" href="https://www.google.com/maps/dir/?api=1&origin=100+City+Park+Dr,+Munising,+MI&destination=1746+Longyear+Ave,+Marquette,+MI" target="_blank" rel="noopener">Night route</a></li>
+      </ul>
+    </div>
+
+    <div class="day-panel" id="d3" role="tabpanel">
+      <p class="day-title">Saturday · Marquette, full send</p>
+      <p class="day-note">Sleep in — you earned it — then spend the whole day in the U.P.'s big town. Home of the NMU Wildcats, per your host Erin, and Andrew &amp; Kayla's favorite backyard.</p>
+      <figure class="polaroid day-photo"><img src="images/PXL_20250719_180116217.jpg" alt="Mountain valley view in the Rockies" loading="lazy" onerror="this.closest('figure').style.display='none'"><figcaption class="cap">summit form, the rockies</figcaption></figure>
+      <ul class="stops">
+        <li class="stop"><span class="stop-t">Morning</span><h4>Breakfast, then Presque Isle Park</h4><p>Coffee downtown (3–5 min from the townhouse), then loop the island park: rocky coves, red pines, and the lake doing its thing.</p><a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Presque+Isle+Park+Marquette+MI" target="_blank" rel="noopener">Map</a></li>
+        <li class="stop hl"><span class="stop-t">Midday · The dare</span><h4>Black Rocks cliff jump</h4><p>You've SUP'd Lake Michigan — now meet its bigger, colder sibling properly. Jump from the black volcanic ledges at Presque Isle's tip, or officiate from dry rock with zero judgment.</p><a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Black+Rocks+Presque+Isle+Marquette" target="_blank" rel="noopener">Map</a></li>
+        <li class="stop"><span class="stop-t">Afternoon</span><h4>Sugarloaf Mountain (or Hogsback for the bold) + Dead River Falls</h4><p>Sugarloaf is a short, punchy summit with a huge Superior panorama — Rocky Mountain energy at U.P. scale. Swim spot: Dead River Falls or Hidden Beach.</p><a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Sugarloaf+Mountain+Marquette" target="_blank" rel="noopener">Map</a></li>
+        <li class="stop"><span class="stop-t">Optional side quest</span><h4>Laughing Whitefish Falls</h4><p>The area's biggest waterfall is ~30 min back east off M-94 — pair it with lunch at The Snack Bar in Eben (cash only, "eat like da locals").</p><a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Laughing+Whitefish+Falls+Michigan" target="_blank" rel="noopener">Map</a></li>
+        <li class="stop"><span class="stop-t">Evening</span><h4>Blackrocks Brewery → Iron Bay dinner → harbor sunset</h4><p>A beer at the legendary house-turned-brewery, dinner overlooking the Lower Harbor, then let the ore dock go golden. Vierling or Ore Dock if the line's long.</p><a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Blackrocks+Brewery+Marquette+MI" target="_blank" rel="noopener">Map</a></li>
+      </ul>
+    </div>
+
+    <div class="day-panel" id="d4" role="tabpanel">
+      <p class="day-title">Sunday · Marquette morning, then home</p>
+      <p class="day-note">Checkout 10 AM. One more cold plunge, one more view, one more coffee — then ~6.5 hours back through Wisconsin.</p>
+      <figure class="polaroid day-photo tilt-l"><img src="images/IMG_2057.JPG" alt="Turquoise waves against cliffs at Isla Mujeres" loading="lazy" onerror="this.closest('figure').style.display='none'"><figcaption class="cap">sea legs, isla mujeres</figcaption></figure>
+      <ul class="stops">
+        <li class="stop"><span class="stop-t">Early</span><h4>Coffee + breakfast downtown</h4><p>Third Street / downtown is walkable from the townhouse. Fuel accordingly.</p><a class="maplink" href="https://www.google.com/maps/search/?api=1&query=coffee+downtown+Marquette+MI" target="_blank" rel="noopener">Map</a></li>
+        <li class="stop hl"><span class="stop-t">The finale</span><h4>One last shore walk — or the jump you chickened out of</h4><p>McCarty's Cove and the lighthouse are a short hop from the townhouse; or head back to Black Rocks if Saturday's jump is still unfinished business.</p><a class="maplink" href="https://www.google.com/maps/search/?api=1&query=McCartys+Cove+Marquette+MI" target="_blank" rel="noopener">Map</a></li>
+        <li class="stop"><span class="stop-t">Rolling out</span><h4>Lakenland Sculpture Park (optional detour)</h4><p>Free, funky local sculpture park on M-28 — a very Yooper goodbye.</p><a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Lakenland+Sculpture+Park+Marquette+MI" target="_blank" rel="noopener">Map</a></li>
+        <li class="stop"><span class="stop-t">Homeward</span><h4>South through Wisconsin</h4><p>You gain the hour back at the state line. Pasties for the road are legal and encouraged.</p><a class="maplink" href="https://www.google.com/maps/dir/?api=1&origin=Marquette,+MI&destination=Chicago,+IL" target="_blank" rel="noopener">Route home</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+<div class="strata" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+
+<!-- ================= BASE CAMPS ================= -->
+<section id="camps">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Trailhead 02</span>
+      <h2>Base Camps</h2>
+      <p class="sec-lede">Two nights in the woods, one night in town. Both hosted by NMU folks who know their backyard.</p>
+    </div>
+    <div class="camps">
+      <article class="camp">
+        <div class="camp-head">
+          <span class="camp-nights">Thu 23 → Fri 24 · 1 night in the woods</span>
+          <h3>The Yurt · Northwoods Resort</h3>
+          <p class="camp-sub">AuTrain, on AuTrain Lake · ★4.91 · Hosted by Erin (grew up on this resort)</p>
+        </div>
+        <div class="camp-body">
+          <ul>
+            <li>Queen canopy bed, mini-fridge, Keurig, charcoal grill + bonfire pit</li>
+            <li>Beach, dock &amp; boat/canoe/kayak rentals across the street</li>
+            <li>Bathroom is in the resort laundry room; new outdoor shower there too</li>
+            <li>Wifi works best near the resort office</li>
+          </ul>
+          <details class="keyinfo">
+            <summary>Arrival details (keep this repo private)</summary>
+            <div class="ki-body">
+              <p>N7070 AuTrain Forest Lake Rd, AuTrain MI 49806 · Door code <code>2013</code> · Wifi <code>autrain2017</code></p>
+              <p>Park between #6 Coyote &amp; #8 Elk · yurt behind #9 Fox · check-in 4 PM, out 10 AM (leave unlocked, key on table)</p>
+            </div>
+          </details>
+          <div class="camp-actions">
+            <a class="btn solid" href="https://maps.app.goo.gl/wewNgjyM3KZF5k1Y7" target="_blank" rel="noopener">Drop pin</a>
+            <a class="btn" href="https://www.airbnb.com/rooms/37803809" target="_blank" rel="noopener">Airbnb listing</a>
+            <button class="btn" type="button" data-embed="Northwoods Resort, N7070 AuTrain Forest Lake Rd, AuTrain MI">Peek the map</button>
+          </div>
+          <div class="hidden"></div>
+        </div>
+      </article>
+
+      <article class="camp">
+        <div class="camp-head">
+          <span class="camp-nights">Fri 24 → Sun 26 · 2 nights in town</span>
+          <h3>Modern MQT Getaway</h3>
+          <p class="camp-sub">Marquette, near downtown &amp; NMU · ★5.0 · Hosted by Andrew &amp; Kayla's crew</p>
+        </div>
+        <div class="camp-body">
+          <ul>
+            <li>Remodeled upper duplex — queen bed, full kitchen, walk-in shower</li>
+            <li>In-unit washer/dryer (dry the hiking clothes!)</li>
+            <li>3–5 minutes to downtown, quick hop to Presque Isle &amp; the beaches</li>
+            <li>Upper unit — stairs required · 1 off-street parking spot</li>
+          </ul>
+          <details class="keyinfo">
+            <summary>Arrival details (keep this repo private)</summary>
+            <div class="ki-body">
+              <p>1746 Longyear Ave, Marquette MI 49855 · Smart lock (code in Airbnb app) · Wifi <code>SpectrumSetup-49</code> / <code>checkleader403</code></p>
+              <p>Check-in Fri 4 PM (arriving post-cruise is fine) · out Sun 10 AM · Confirmation <code>HM22JXTKM3</code></p>
+            </div>
+          </details>
+          <div class="camp-actions">
+            <a class="btn solid" href="https://www.google.com/maps/search/?api=1&query=1746+Longyear+Ave+Marquette+MI" target="_blank" rel="noopener">Drop pin</a>
+            <a class="btn" href="https://www.airbnb.com/rooms/1571275527233238989" target="_blank" rel="noopener">Airbnb listing</a>
+            <button class="btn" type="button" data-embed="1746 Longyear Ave, Marquette MI 49855">Peek the map</button>
+          </div>
+          <div class="hidden"></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+<div class="strata" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+
+<!-- ================= THE FIELD TEAM ================= -->
+<section id="crew" class="dark">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Trailhead 03</span>
+      <h2>The Field Team</h2>
+      <p class="sec-lede">Two people, one motto: <b>be free on peaks &amp; seas.</b> Superior is where both finally show up in the same place.</p>
+    </div>
+    <div class="crew-cards">
+      <div class="crew-card">
+        <figure class="polaroid"><img src="images/PXL_20250720_125237181_MP.jpg" alt="Danan tipping his Peaks and Seas cap in the Rockies" loading="lazy" onerror="this.closest('figure').style.display='none'"><figcaption class="cap">hat check ✓</figcaption></figure>
+        <div>
+          <span class="role">Expedition · Navigator</span>
+          <h3>Danan</h3>
+          <p>Paddles Lake Michigan with the skyline behind him, grins at every summit, ties the hat down and points north. Superior duties: night-drive pilot, bonfire captain, cliff-jump morale officer.</p>
+          <div class="crew-stats"><span class="chip">Great Lakes · 2/5</span><span class="chip">Summits · plenty</span><span class="chip">Beard · trail-rated</span></div>
+        </div>
+      </div>
+      <div class="crew-card">
+        <figure class="polaroid"><img src="images/PXL_20250720_115234141_RAW01_COVER.jpg" alt="Stephanie at Dream Lake at sunrise" loading="lazy" onerror="this.closest('figure').style.display='none'"><figcaption class="cap">sunrise shift</figcaption></figure>
+        <div>
+          <span class="role">Expedition · Architect</span>
+          <h3>Stephanie</h3>
+          <p>Books the boats before they sell out, finds the sunrise lakes worth waking up for, and has already built the itinerary in her head. Superior duties: cruise QR keeper, waterfall router, agate scout.</p>
+          <div class="crew-stats"><span class="chip">Alarms beaten · all of them</span><span class="chip">Tickets secured · 2</span><span class="chip">Islands · 2+</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec-head" style="margin-top:8px">
+      <span class="eyebrow">Trail Credentials</span>
+      <h2 style="font-size:clamp(24px,4vw,34px)">Past Expeditions</h2>
+      <p class="sec-lede">The résumé that qualified us for this one.</p>
+    </div>
+    <div class="gallery">
+      <figure class="shot"><img src="images/PXL_20250720_115234141_RAW01_COVER.jpg" alt="Stephanie at an alpine lake at sunrise, Rocky Mountain National Park" loading="lazy" onerror="this.closest('figure').style.display='none'">
+        <figcaption><span class="where">Rocky Mtn NP · Colorado</span><b>Sunrise at Dream Lake</b>Alpenglow on Hallett Peak — proof we'll wake up early for water and rock.</figcaption></figure>
+      <figure class="shot"><img src="images/PXL_20250719_180448657_RAW01_COVER.jpg" alt="Danan and Stephanie in hoodies beside a mountain cascade" loading="lazy" onerror="this.closest('figure').style.display='none'">
+        <figcaption><span class="where">Rocky Mtn NP · Colorado</span><b>Chasing cascades</b>The peaks half of the motto, thoroughly honored.</figcaption></figure>
+      <figure class="shot"><img src="images/PXL_20250727_145119124_RAW01_COVER.jpg" alt="Paddleboarding on Lake Michigan with the Chicago skyline on the horizon" loading="lazy" onerror="this.closest('figure').style.display='none'">
+        <figcaption><span class="where">Lake Michigan · Chicago</span><b>Superior training camp</b>If you can SUP a Great Lake at home, you can paddle the AuTrain.</figcaption></figure>
+      <figure class="shot"><img src="images/PXL_20230617_153832788.jpg" alt="Danan and Stephanie smiling above turquoise surf at Isla Mujeres" loading="lazy" onerror="this.closest('figure').style.display='none'">
+        <figcaption><span class="where">Isla Mujeres · México</span><b>Punta Sur</b>The seas half of the motto — Caribbean edition.</figcaption></figure>
+      <figure class="shot"><img src="images/PXL_20250330_180752827.jpg" alt="Stephanie on old fort walls above a Caribbean bay in Puerto Rico" loading="lazy" onerror="this.closest('figure').style.display='none'">
+        <figcaption><span class="where">Puerto Rico</span><b>Fortress views</b>Cannons, trade winds, and a pose that belongs on a postcard.</figcaption></figure>
+      <figure class="shot"><img src="images/PXL_20231021_202727859.jpg" alt="Sandstone canyon walls under golden autumn leaves at Starved Rock" loading="lazy" onerror="this.closest('figure').style.display='none'">
+        <figcaption><span class="where">Starved Rock · Illinois</span><b>Autumn canyons</b>Midwest sandstone practice for the real Pictured Rocks.</figcaption></figure>
+      <figure class="shot"><img src="images/PXL_20250719_024421872_RAW01_COVER.jpg" alt="A mountain river at dusk in Estes Park" loading="lazy" onerror="this.closest('figure').style.display='none'">
+        <figcaption><span class="where">Estes Park · Colorado</span><b>River at dusk</b>Our kind of nightlife.</figcaption></figure>
+      <figure class="shot"><img src="images/PXL_20240318_003004730.jpg" alt="Danan in a Blackhawks jersey with Stephanie bundled up at a hockey game" loading="lazy" onerror="this.closest('figure').style.display='none'">
+        <figcaption><span class="where">United Center · Chicago</span><b>Indoor expedition</b>Even our rest days involve ice.</figcaption></figure>
+    </div>
+    <p class="gallery-note">To light this up: create an <b>images/</b> folder in the repo and drop the photos in with these exact filenames (cards for missing photos hide themselves). Swap any caption that got the trip wrong — the archivist accepts corrections.</p>
+  </div>
+</section>
+<div class="strata" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+
+<!-- ================= EXPLORE ================= -->
+<section id="explore">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Trailhead 04</span>
+      <h2>Explore the Territory</h2>
+      <p class="sec-lede">Everything within striking distance, with Erin's local intel where she gave it. Distances are from whichever base you'll be at. Filter by mood.</p>
+    </div>
+    <div class="filters" role="group" aria-label="Filter places">
+      <button class="filter" aria-pressed="true" data-f="all">All</button>
+      <button class="filter" aria-pressed="false" data-f="falls">Waterfalls</button>
+      <button class="filter" aria-pressed="false" data-f="beach">Beaches</button>
+      <button class="filter" aria-pressed="false" data-f="hike">Hikes</button>
+      <button class="filter" aria-pressed="false" data-f="water">On the Water</button>
+      <button class="filter" aria-pressed="false" data-f="town">Day Trips</button>
+    </div>
+    <div class="grid" id="placeGrid">
+
+      <article class="place" data-cat="falls">
+        <div class="place-top"><h3>AuTrain Falls</h3><span class="cat falls">Falls</span></div>
+        <p>Closest falls to camp — short walk down a gravel hill on H-03.</p>
+        <p class="erin">"Try fishing on the power station side!"</p>
+        <div class="place-meta"><span class="chip dist">6 mi · yurt</span><a class="maplink" href="https://www.google.com/maps/search/?api=1&query=AuTrain+Falls+Michigan" target="_blank" rel="noopener">Map</a></div>
+      </article>
+
+      <article class="place" data-cat="falls">
+        <div class="place-top"><h3>Miners Falls</h3><span class="cat falls">Falls</span></div>
+        <p>The most powerful waterfall in Pictured Rocks — a 50-ft drop, ~1.2 mi round trip on gravel. Pair with Miners Castle + Beach.</p>
+        <div class="place-meta"><span class="chip dist">~22 mi · yurt</span><span class="chip time">40 min</span><a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Miners+Falls+Trailhead+Munising" target="_blank" rel="noopener">Map</a></div>
+      </article>
+
+      <article class="place" data-cat="falls">
+        <div class="place-top"><h3>Wagner Falls</h3><span class="cat falls">Falls</span></div>
+        <p>Short walk in off M-94 just outside Munising. Maximum waterfall per footstep.</p>
+        <div class="place-meta"><span class="chip dist">~13 mi · yurt</span><a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Wagner+Falls+Munising+MI" target="_blank" rel="noopener">Map</a></div>
+      </article>
+
+      <article class="place" data-cat="falls">
+        <div class="place-top"><h3>Munising Falls</h3><span class="cat falls">Falls</span></div>
+        <p>Paved path near the hospital in Munising. Heads-up: the accessible trail had a washout closure — confirm status at the visitor center.</p>
+        <div class="place-meta"><span class="chip dist">~14 mi · yurt</span><span class="chip tag">Check status</span><a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Munising+Falls" target="_blank" rel="noopener">Map</a></div>
+      </article>
+
+      <article class="place" data-cat="falls hike">
+        <div class="place-top"><h3>Laughing Whitefish Falls</h3><span class="cat falls">Falls</span></div>
+        <p>The largest waterfall in the immediate area, west on M-94 — perfectly placed for the Saturday drive to Marquette.</p>
+        <p class="erin">"If you have 4-wheel drive and want an adventure, hit Rock River Falls after!"</p>
+        <div class="place-meta"><span class="chip dist">~15 mi · yurt</span><a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Laughing+Whitefish+Falls" target="_blank" rel="noopener">Map</a></div>
+      </article>
+
+      <article class="place" data-cat="beach">
+        <div class="place-top"><h3>AuTrain Beach</h3><span class="cat beach">Beach</span></div>
+        <p>The river meets Superior; sands that sing when you drag your feet; kids jumping off the bridge.</p>
+        <p class="erin">"My personal favorite. Head here for sunset!"</p>
+        <div class="place-meta"><span class="chip dist">2 mi · yurt</span><a class="maplink" href="https://www.google.com/maps/search/?api=1&query=AuTrain+Beach+Michigan" target="_blank" rel="noopener">Map</a></div>
+      </article>
+
+      <article class="place" data-cat="beach">
+        <div class="place-top"><h3>Miners Beach</h3><span class="cat beach">Beach</span></div>
+        <p>Golden sand beneath the cliffs — a big chunk of Kid Rock's "Born Free" video was shot here.</p>
+        <div class="place-meta"><span class="chip dist">~23 mi · yurt</span><a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Miners+Beach+Pictured+Rocks" target="_blank" rel="noopener">Map</a></div>
+      </article>
+
+      <article class="place" data-cat="beach">
+        <div class="place-top"><h3>Sandpoint Beach</h3><span class="cat beach">Beach</span></div>
+        <p>East side of Munising Bay, past the hospital — the great in-town sunset option.</p>
+        <div class="place-meta"><span class="chip dist">~15 mi · yurt</span><a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Sand+Point+Beach+Munising" target="_blank" rel="noopener">Map</a></div>
+      </article>
+
+      <article class="place" data-cat="beach hike">
+        <div class="place-top"><h3>Chapel Beach + Chapel Rock</h3><span class="cat beach">Beach</span></div>
+        <p>Reachable only by hike or boat. The lone 250-year-old pine on Chapel Rock, fed by a single root bridge, is worth the walk alone.</p>
+        <p class="erin">"For the adventurous!"</p>
+        <div class="place-meta"><span class="chip dist">~35 mi + hike</span><a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Chapel+Beach+Pictured+Rocks" target="_blank" rel="noopener">Map</a></div>
+      </article>
+
+      <article class="place" data-cat="hike">
+        <div class="place-top"><h3>Chapel Loop</h3><span class="cat hike">Hike</span></div>
+        <p>7–10 miles past Chapel Falls, Chapel Rock, Grand Portal, and miles of sandstone clifftop above Superior. Swim at Mosquito River.</p>
+        <p class="erin">"Your feet might hurt but you will not regret it."</p>
+        <div class="place-meta"><span class="chip time">Full day</span><a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Chapel+Falls+Trailhead+Pictured+Rocks" target="_blank" rel="noopener">Trailhead</a></div>
+      </article>
+
+      <article class="place" data-cat="hike town">
+        <div class="place-top"><h3>Sugarloaf Mountain</h3><span class="cat hike">Hike</span></div>
+        <p>Short, punchy climb outside Marquette with a giant Lake Superior panorama. Hogsback next door for the more adventurous soul.</p>
+        <div class="place-meta"><span class="chip dist">~6 mi · MQT</span><span class="chip time">1–2 hrs</span><a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Sugarloaf+Mountain+Marquette" target="_blank" rel="noopener">Map</a></div>
+      </article>
+
+      <article class="place" data-cat="hike beach town">
+        <div class="place-top"><h3>Black Rocks · Presque Isle</h3><span class="cat hike">Dare</span></div>
+        <p>Marquette's famous cliff jump into the world's largest freshwater lake. Cold enough to reset your nervous system. Dead River Falls &amp; Hidden Beach nearby.</p>
+        <div class="place-meta"><span class="chip dist">~4 mi · MQT</span><a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Black+Rocks+Presque+Isle+Marquette" target="_blank" rel="noopener">Map</a></div>
+      </article>
+
+      <article class="place" data-cat="water">
+        <div class="place-top"><h3>Paddle the AuTrain River</h3><span class="cat water">Paddle</span></div>
+        <p>Family-friendly ~3-hour float on a lazy, sand-bottomed river through the Hiawatha National Forest. Erin's family's 3rd-generation U.P. business — rent at the resort office.</p>
+        <div class="place-meta"><span class="chip dist">At camp</span><a class="maplink" href="http://www.paddleautrain.com" target="_blank" rel="noopener">paddleautrain.com</a></div>
+      </article>
+
+      <article class="place" data-cat="water">
+        <div class="place-top"><h3>Kayak Pictured Rocks</h3><span class="cat water">Paddle</span></div>
+        <p>The closest possible encounter with the cliffs — guided sea-kayak tours out of Munising.</p>
+        <div class="place-meta"><span class="chip time">Half day</span><a class="maplink" href="https://www.picturedrockskayaking.com" target="_blank" rel="noopener">picturedrockskayaking.com</a></div>
+      </article>
+
+      <article class="place" data-cat="water">
+        <div class="place-top"><h3>Pontoon Grand Island</h3><span class="cat water">Boat</span></div>
+        <p>Rent your own boat for the day (Seaberg or Superior Pontoon), swim through Miners Castle, beach-hop at will.</p>
+        <div class="place-meta"><span class="chip time">Full day</span><a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Seaberg+Pontoon+Rental+Munising" target="_blank" rel="noopener">Map</a></div>
+      </article>
+
+      <article class="place" data-cat="water">
+        <div class="place-top"><h3>AuTrain Lake fishing</h3><span class="cat water">Fish</span></div>
+        <p>Rent a boat + motor from the resort. Walleye, pike, perch, bass — right across the street.</p>
+        <div class="place-meta"><span class="chip dist">At camp</span><a class="maplink" href="https://www.google.com/maps/search/?api=1&query=AuTrain+Lake+Michigan" target="_blank" rel="noopener">Map</a></div>
+      </article>
+
+      <article class="place" data-cat="town">
+        <div class="place-top"><h3>Marquette</h3><span class="cat town">Day Trip</span></div>
+        <p>The U.P.'s big city and your weekend home base: Presque Isle, Sugarloaf, Dead River Falls, breweries (Blackrocks, Ore Dock, Vierling), dinner at Iron Bay over the Lower Harbor.</p>
+        <div class="place-meta"><span class="chip dist">35 min · yurt</span><a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Marquette+MI" target="_blank" rel="noopener">Map</a></div>
+      </article>
+
+      <article class="place" data-cat="town beach">
+        <div class="place-top"><h3>Grand Marais run · H-58</h3><span class="cat town">Day Trip</span></div>
+        <p>Pack a picnic and drive the lakeshore east: Hurricane River, the beach shipwreck, Au Sable lighthouse, the Log Slide over 300-ft dunes, agates on Agate Beach. Pizza at Lake Superior Brewing when you land.</p>
+        <div class="place-meta"><span class="chip dist">~55 mi · yurt</span><span class="chip time">Full day</span><a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Log+Slide+Overlook+Grand+Marais+MI" target="_blank" rel="noopener">Map</a></div>
+      </article>
+
+    </div>
+  </div>
+</section>
+<div class="strata" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+
+<!-- ================= EAT & DRINK ================= -->
+<section id="eat" class="dark">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Trailhead 05</span>
+      <h2>Eat Like Da Locals</h2>
+      <p class="sec-lede">Straight from Erin's list, sorted by which base camp you'll be eating from.</p>
+    </div>
+    <div class="eat-cols">
+      <div class="eat-col">
+        <h3>AuTrain &amp; Munising</h3>
+        <div class="eat"><div><b>Northwoods Outpost</b><br><span>Pasties, to-go pizza, 26 ice cream flavors, beer &amp; wine · at the blinking light</span></div><a class="m" href="https://www.google.com/maps/search/?api=1&query=Northwoods+Outpost+AuTrain" target="_blank" rel="noopener">Map</a></div>
+        <div class="eat"><div><b>Brownstone Inn</b><br><span>Closest sit-down, 2 mi west on M-28 · fried whitefish + whitefish salad</span></div><a class="m" href="https://www.google.com/maps/search/?api=1&query=Brownstone+Inn+AuTrain" target="_blank" rel="noopener">Map</a></div>
+        <div class="eat"><div><b>Earl E Byrds</b><br><span>Breakfast diner, 6am–2pm daily</span></div><a class="m" href="https://www.google.com/maps/search/?api=1&query=Earl+E+Byrds+Munising" target="_blank" rel="noopener">Map</a></div>
+        <div class="eat"><div><b>Eh Burger</b><br><span>Burgers + fried whitefish, across from the cruise dock</span></div><a class="m" href="https://www.google.com/maps/search/?api=1&query=Eh+Burger+Munising" target="_blank" rel="noopener">Map</a></div>
+        <div class="eat"><div><b>Driftwood Deli</b><br><span>Sandwiches, grinders, wraps — great trail lunch</span></div><a class="m" href="https://www.google.com/maps/search/?api=1&query=Driftwood+Deli+Munising" target="_blank" rel="noopener">Map</a></div>
+        <div class="eat"><div><b>Tracey's at the Roam Inn</b><br><span>"Fancy and oh so delicious"</span></div><a class="m" href="https://www.google.com/maps/search/?api=1&query=Traceys+Roam+Inn+Munising" target="_blank" rel="noopener">Map</a></div>
+        <div class="eat"><div><b>Captain Ron's Fish &amp; Chips</b><br><span>Freshest fish around, by the fish house</span></div><a class="m" href="https://www.google.com/maps/search/?api=1&query=Captain+Rons+Fish+and+Chips+Munising" target="_blank" rel="noopener">Map</a></div>
+        <div class="eat"><div><b>ByGeorge + East Channel</b><br><span>Munising's craft breweries</span></div><a class="m" href="https://www.google.com/maps/search/?api=1&query=East+Channel+Brewing+Munising" target="_blank" rel="noopener">Map</a></div>
+        <div class="eat"><div><b>Falling Rock Café / Gallery Coffee</b><br><span>Coffee before the cliffs</span></div><a class="m" href="https://www.google.com/maps/search/?api=1&query=Falling+Rock+Cafe+Munising" target="_blank" rel="noopener">Map</a></div>
+      </div>
+      <div class="eat-col">
+        <h3>Marquette</h3>
+        <div class="eat"><div><b>Blackrocks Brewery</b><br><span>The legendary house brewery — start here</span></div><a class="m" href="https://www.google.com/maps/search/?api=1&query=Blackrocks+Brewery+Marquette" target="_blank" rel="noopener">Map</a></div>
+        <div class="eat"><div><b>Iron Bay Restaurant</b><br><span>Dinner overlooking the Lower Harbor</span></div><a class="m" href="https://www.google.com/maps/search/?api=1&query=Iron+Bay+Restaurant+Marquette" target="_blank" rel="noopener">Map</a></div>
+        <div class="eat"><div><b>Ore Dock Brewing</b><br><span>Big taproom downtown</span></div><a class="m" href="https://www.google.com/maps/search/?api=1&query=Ore+Dock+Brewing+Marquette" target="_blank" rel="noopener">Map</a></div>
+        <div class="eat"><div><b>The Vierling</b><br><span>Classic Marquette — brewery + whitefish since forever</span></div><a class="m" href="https://www.google.com/maps/search/?api=1&query=The+Vierling+Marquette" target="_blank" rel="noopener">Map</a></div>
+        <div class="eat"><div><b>Border Grill</b><br><span>"Awesome Mexican style food!"</span></div><a class="m" href="https://www.google.com/maps/search/?api=1&query=Border+Grill+Marquette" target="_blank" rel="noopener">Map</a></div>
+        <div class="eat"><div><b>DQ</b><br><span>"Don't forget your blizzard!" — Erin's orders</span></div><a class="m" href="https://www.google.com/maps/search/?api=1&query=Dairy+Queen+Munising+MI" target="_blank" rel="noopener">Map</a></div>
+        <div class="eat"><div><b>The Snack Bar · Eben/Chatham</b><br><span>Cash only, big portions — "Eat like da locals!" (between the two bases)</span></div><a class="m" href="https://www.google.com/maps/search/?api=1&query=The+Snack+Bar+Chatham+MI" target="_blank" rel="noopener">Map</a></div>
+        <div class="eat"><div><b>Pat's Foods · Munising</b><br><span>Groceries next to the Hardees · big-box runs = Marquette</span></div><a class="m" href="https://www.google.com/maps/search/?api=1&query=Pats+Foods+Munising" target="_blank" rel="noopener">Map</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="strata" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+
+<!-- ================= GOOD TO KNOW ================= -->
+<section id="know">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Trailhead 06</span>
+      <h2>Good to Know</h2>
+    </div>
+    <div class="know">
+      <div class="know-card"><h3>🕐 Time zone trap</h3><p>Wisconsin is Central; the U.P. is <b>Eastern</b>. You lose an hour driving up (matters for 4 PM check-in and the 7:30 boarding) and gain it back going home.</p></div>
+      <div class="know-card"><h3>💧 Bring drinking water</h3><p>The yurt is on well water. Bring your own to drink; bathroom + well-house spigot water is potable in a pinch.</p></div>
+      <div class="know-card"><h3>🏖️ Pack these</h3><ul><li>Beach towels (bedding + bath towels provided)</li><li>Real layers for the cruise — Superior at dusk is cold</li><li>Swimsuits, water shoes, bug spray, headlamps</li><li>Charcoal for the grill, s'mores for the fire pit</li><li>Cash for The Snack Bar</li></ul></div>
+      <div class="know-card"><h3>🚢 Cruise rules</h3><p>Everyone needs a ticket; bags/coolers subject to search; zero-tolerance no alcohol aboard. Exchanges/refunds only up to 24 hrs before. Trouble? Ticket office: <span class="tel">906-387-2379</span></p></div>
+      <div class="know-card"><h3>📵 Spotty signal</h3><p>Cell coverage fades between towns. Download offline Google Maps for Munising ↔ Marquette before leaving, and screenshot the cruise QR.</p></div>
+      <div class="know-card"><h3>📞 Contacts</h3><ul><li>Erin (host): <span class="tel">906-892-8114</span> · cell <span class="tel">906-202-2200</span></li><li>Cruise office: <span class="tel">906-387-2379</span></li><li>Northwoods Outpost: <span class="tel">906-892-8273</span></li><li>Brownstone Inn: <span class="tel">906-892-8332</span></li></ul></div>
+    </div>
+  </div>
+</section>
+<div class="strata" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+
+<!-- ================= ADVENTURE LOG ================= -->
+<section id="log" class="water">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Trailhead 07</span>
+      <h2>Adventure Log</h2>
+      <p class="sec-lede">Tap what you conquer — with live sync, a checkmark on one phone shows up on the other. <span id="syncBadge" style="font-family:var(--mono);font-size:12.5px;white-space:nowrap">● connecting…</span></p>
+    </div>
+    <div class="log-grid" id="logGrid"></div>
+    <p class="log-count" id="logCount"></p>
+  </div>
+</section>
+
+<footer>
+  <div class="strata" aria-hidden="true" style="max-width:220px;margin:0 auto 22px"><span></span><span></span><span></span><span></span></div>
+  <p class="f-title">Be Free on Peaks &amp; Seas</p>
+  <p>Danan + Stephanie · The Superior Trip · July 23–26, 2026</p>
+  <p class="mono">46.4400° N, 86.8300° W · AuTrain, Michigan</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script>
+// tiny storage guard: persists on the deployed site, degrades gracefully anywhere storage is blocked
+const store = {
+  get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } },
+  set(k,v){ try { localStorage.setItem(k,v); } catch(e){} }
+};
+
+// ---- countdown ----
+(function(){
+  const el = document.getElementById('countdown');
+  const start = new Date('2026-07-23T09:00:00-04:00');
+  const end = new Date('2026-07-26T23:59:00-04:00');
+  const now = new Date();
+  if(now < start){
+    const d = Math.ceil((start - now)/86400000);
+    el.innerHTML = d <= 1 ? '<strong>Tomorrow!</strong> 🌲' : '<strong>'+d+' days</strong> to go';
+  } else if(now <= end){
+    el.innerHTML = '<strong>Trip mode: ON</strong> 🛶';
+  } else {
+    el.innerHTML = '<strong>Trip complete</strong> ✔';
+  }
+})();
+
+// ---- day tabs ----
+document.querySelectorAll('.day-tab').forEach(tab=>{
+  tab.addEventListener('click',()=>{
+    document.querySelectorAll('.day-tab').forEach(t=>t.setAttribute('aria-selected','false'));
+    document.querySelectorAll('.day-panel').forEach(p=>p.classList.remove('active'));
+    tab.setAttribute('aria-selected','true');
+    document.getElementById(tab.dataset.day).classList.add('active');
+  });
+});
+
+// ---- explore filters ----
+document.querySelectorAll('.filter').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.filter').forEach(b=>b.setAttribute('aria-pressed','false'));
+    btn.setAttribute('aria-pressed','true');
+    const f = btn.dataset.f;
+    document.querySelectorAll('#placeGrid .place').forEach(card=>{
+      card.classList.toggle('hidden', f !== 'all' && !card.dataset.cat.split(' ').includes(f));
+    });
+  });
+});
+
+// ---- adventure log ----
+const quests = [
+  ['pasty','Eat a pasty at Northwoods Outpost'],
+  ['sing','Hear the singing sands at AuTrain Beach'],
+  ['sunset1','Catch a Lake Superior sunset'],
+  ['cruise','Sunset Spray Falls Cruise 🚢'],
+  ['miners','See Miners Castle from the overlook'],
+  ['minersfalls','Hike to Miners Falls'],
+  ['wagner','Wagner Falls quick strike'],
+  ['autrainfalls','AuTrain Falls (fish the power station side?)'],
+  ['whitefish','Laughing Whitefish Falls'],
+  ['chapel','Chapel Rock & its lone pine'],
+  ['dip','Full dunk in Lake Superior 🥶'],
+  ['paddle','Paddle the lazy AuTrain River'],
+  ['fire','Bonfire at the yurt'],
+  ['whitefishdin','Order the fried whitefish somewhere'],
+  ['blackrocks','Jump (or witness a jump) at Black Rocks'],
+  ['sugarloaf','Summit Sugarloaf Mountain'],
+  ['brewery','Beer at Blackrocks or Ore Dock'],
+  ['blizzard',"Get the Blizzard — Erin's orders"],
+  ['agate','Find a Lake Superior agate or cool rock'],
+  ['sunrise','Out-sunrise Dream Lake — dawn over Superior'],
+  ['supersup','Third Great Lake conquered (SUP or swim)'],
+  ['photo','Recreate a trip photo for the wall']
+];
+const grid = document.getElementById('logGrid');
+const countEl = document.getElementById('logCount');
+const boxes = {};
+function renderCount(){
+  const done = grid.querySelectorAll('input:checked').length;
+  countEl.textContent = done + ' / ' + quests.length + ' logged' + (done===quests.length ? ' — legendary Yooper status achieved 🏆' : '');
+}
+quests.forEach(([id,label])=>{
+  const wrap = document.createElement('label');
+  wrap.className = 'log-item';
+  const cb = document.createElement('input');
+  cb.type = 'checkbox';
+  cb.checked = store.get('up26_'+id) === '1';
+  if(cb.checked) wrap.classList.add('done');
+  const txt = document.createElement('span');
+  txt.className = 'li-txt';
+  txt.textContent = label;
+  cb.addEventListener('change',()=>{
+    store.set('up26_'+id, cb.checked ? '1' : '0');
+    wrap.classList.toggle('done', cb.checked);
+    renderCount();
+    queuePush(id);
+  });
+  wrap.append(cb, txt);
+  boxes[id] = {cb, wrap};
+  grid.appendChild(wrap);
+});
+renderCount();
+
+/* ============ SHARED SYNC — Supabase (the-fifty pattern) ============
+   Same project as the-fifty; this site uses its own table: up_quests.
+   Run the SQL in README.md once, push, and both phones stay in step. */
+const SUPABASE_URL = "https://fhkkwdvugfpdwfugdcgz.supabase.co";
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZoa2t3ZHZ1Z2ZwZHdmdWdkY2d6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODM4NzAyNzMsImV4cCI6MjA5OTQ0NjI3M30.YGfP_tmKrSiAi1rZnfZBabhyA2syhlqOyxHG714DqRk";
+const SHARED_PIN = "1531";
+
+let sb=null, syncLive=false;
+const pushTimers={};
+function setSync(mode){
+  const b=document.getElementById("syncBadge");
+  const m={live:["●","Live sync","#7BD9A5"],local:["●","This device only","#9ab0ac"],
+           error:["●","Sync error","#F08A6B"],locked:["●","Locked — local only","#E8C36A"]}[mode];
+  b.innerHTML='<span style="color:'+m[2]+'">'+m[0]+'</span> '+m[1];
+}
+function setDone(id,done){
+  const q=boxes[id]; if(!q) return;
+  q.cb.checked=!!done;
+  q.wrap.classList.toggle('done',!!done);
+  store.set('up26_'+id, done?'1':'0');
+}
+function queuePush(id){
+  if(!syncLive)return;
+  clearTimeout(pushTimers[id]);
+  pushTimers[id]=setTimeout(async()=>{
+    try{await sb.from("up_quests").upsert({id, done:boxes[id].cb.checked?1:0, updated_at:new Date().toISOString()});}
+    catch(e){setSync("error");}
+  },400);
+}
+async function pushAll(){
+  if(!syncLive)return;
+  const rows=quests.map(([id])=>({id, done:boxes[id].cb.checked?1:0, updated_at:new Date().toISOString()}));
+  try{await sb.from("up_quests").upsert(rows);}catch(e){setSync("error");}
+}
+async function initSync(){
+  if(!SUPABASE_URL||!SUPABASE_ANON_KEY||!window.supabase){setSync("local");return;}
+  if(SHARED_PIN){
+    let ok=false; try{ok=localStorage.getItem("up26.pin")===SHARED_PIN;}catch(e){}
+    if(!ok){
+      const p=prompt("Enter the trip PIN:");
+      if(p!==SHARED_PIN){setSync("locked");return;}
+      try{localStorage.setItem("up26.pin",p);}catch(e){}
+    }
+  }
+  try{
+    sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+    const {data,error}=await sb.from("up_quests").select("*");
+    if(error)throw error;
+    (data||[]).forEach(r=>{ if(r.done) setDone(r.id,1); });  // additive merge: nothing anyone logged gets lost
+    renderCount();
+    syncLive=true;
+    await pushAll();                                          // share anything only this device had
+    sb.channel("up-quests-live")
+      .on("postgres_changes",{event:"*",schema:"public",table:"up_quests"},
+          p=>{ if(p.new&&p.new.id&&boxes[p.new.id]){ setDone(p.new.id,p.new.done); renderCount(); } })
+      .subscribe();
+    setSync("live");
+  }catch(e){setSync("error");}
+}
+initSync();
+
+/* ============ SCROLL REVEAL — skipped entirely under reduced motion ============ */
+if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window){
+  const targets=document.querySelectorAll('.place,.know-card,.shot,.crew-card,.camp,.sec-head,.eat');
+  const io=new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}
+  }),{threshold:.12,rootMargin:'0px 0px -40px'});
+  targets.forEach((el,i)=>{el.classList.add('rv');el.style.transitionDelay=(i%4)*60+'ms';io.observe(el);});
+}
+
+/* ============ MAP EMBEDS — keyless, loaded on demand ============ */
+document.querySelectorAll("[data-embed]").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    const holder=btn.parentElement.nextElementSibling;
+    if(holder.dataset.loaded){holder.classList.toggle('hidden');btn.textContent=holder.classList.contains('hidden')?'Peek the map':'Hide map';return;}
+    holder.innerHTML='<iframe title="Map" src="https://maps.google.com/maps?q='+encodeURIComponent(btn.dataset.embed)+'&z=14&output=embed" style="width:100%;height:260px;border:0;border-radius:12px" loading="lazy"></iframe>';
+    holder.dataset.loaded="1"; holder.classList.remove('hidden'); btn.textContent='Hide map';
+  });
+});
+</script>
+</body>
+</html>
